@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027, Mona ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes (cursive), Cormorant Garamond (poetic serif) & Poppins (clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =====================================================================
+           CUSTOM STYLES & ANIMATIONS
+           ===================================================================== */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(ellipse at bottom, #1b2755 0%, #0d1538 45%, #06091a 100%);
+            color: #ffffff;
+            overflow: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-serif-poetic {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Warm Golden Text Glow */
+        .text-glow {
+            text-shadow: 0 0 20px rgba(255, 200, 100, 0.6), 0 0 42px rgba(255, 160, 60, 0.35);
+        }
+
+        .text-glow-soft {
+            text-shadow: 0 0 14px rgba(255, 220, 150, 0.45);
+        }
+
+        /* Glassmorphic Card */
+        .glass-card {
+            background: rgba(16, 24, 58, 0.52);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 215, 140, 0.28);
+            box-shadow: 0 14px 44px rgba(0, 0, 0, 0.5), inset 0 0 26px rgba(255, 200, 110, 0.07);
+        }
+
+        .font-serif-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Warm Golden Text Glow */
+        .text-glow {
+            text-shadow: 0 0 18px rgba(255, 200, 100, 0.55), 0 0 38px rgba(255, 160, 60, 0.35);
+        }
+
+        .text-glow-soft {
+            text-shadow: 0 0 12px rgba(255, 220, 150, 0.4);
+        }
+
+        /* Glassmorphic Card */
+        .glass-card {
+            background: rgba(18, 28, 66, 0.45);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 215, 140, 0.22);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(255, 200, 110, 0.06);
+        }
+
+        /* Glowing Action Button */
+        .glow-btn {
+            background: linear-gradient(135deg, #f6c465 0%, #e89b3c 100%);
+            color: #0b1026;
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(246, 196, 101, 0.4);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .glow-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 6px 28px rgba(246, 196, 101, 0.65);
+        }
+        .glow-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* Subtle Screen Transitions */
+        .screen {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(22px) scale(0.98);
+            transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 10;
+        }
+        .screen.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Floating Central Lantern Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-16px) rotate(1deg); }
+        }
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+
+        /* Lantern Pulse Glow */
+        @keyframes lanternGlow {
+            0%, 100% { filter: drop-shadow(0 0 22px rgba(255, 175, 70, 0.75)); }
+            50% { filter: drop-shadow(0 0 38px rgba(255, 200, 95, 0.95)); }
+        }
+        .lantern-glow {
+            animation: lanternGlow 3s ease-in-out infinite;
+        }
+
+        /* Rocket Launch Animation */
+        @keyframes launchUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            80% { transform: translateY(-180px) scale(0.85); opacity: 1; }
+            100% { transform: translateY(-220px) scale(0.3); opacity: 0; }
+        }
+        .rocket-launched {
+            animation: launchUp 0.75s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+            pointer-events: none;
+        }
+
+        /* Champagne Glass Clink Animations */
+        @keyframes clinkLeft {
+            0%, 100% { transform: rotate(-6deg) translateX(0); }
+            45% { transform: rotate(10deg) translateX(14px); }
+            55% { transform: rotate(10deg) translateX(14px); }
+        }
+        @keyframes clinkRight {
+            0%, 100% { transform: rotate(6deg) translateX(0); }
+            45% { transform: rotate(-10deg) translateX(-14px); }
+            55% { transform: rotate(-10deg) translateX(-14px); }
+        }
+        .animate-clink-left {
+            animation: clinkLeft 2.8s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+        .animate-clink-right {
+            animation: clinkRight 2.8s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+
+        /* Sparkle Pop for Toast */
+        @keyframes sparklePop {
+            0%, 40%, 100% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.25); }
+            65% { opacity: 0; transform: scale(1.6); }
+        }
+        .animate-sparkle-pop {
+            animation: sparklePop 2.8s ease-in-out infinite;
+        }
+
+        /* Rising Bubbles inside glasses */
+        @keyframes riseBubble {
+            0% { transform: translateY(0); opacity: 0; }
+            30% { opacity: 1; }
+            100% { transform: translateY(-28px); opacity: 0; }
+        }
+        .bubble-1 { animation: riseBubble 1.8s infinite ease-in; }
+        .bubble-2 { animation: riseBubble 2.2s infinite ease-in 0.6s; }
+        .bubble-3 { animation: riseBubble 1.6s infinite ease-in 1.1s; }
+
+        /* Polaroid Card Styling & Drop Animation */
+        .polaroid {
+            background: #fdfbf7;
+            color: #1f2937;
+            padding: 12px 12px 36px 12px;
+            border-radius: 6px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+        }
+        
+        /* Fade-in up helper */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-up {
+            animation: fadeInUp 1s ease forwards;
+        }
+        .delay-1 { animation-delay: 0.3s; opacity: 0; }
+        .delay-2 { animation-delay: 0.7s; opacity: 0; }
+        .delay-3 { animation-delay: 1.1s; opacity: 0; }
+    </style>
+</head>
+<body class="h-screen w-screen relative overflow-hidden">
+
+    <!-- =====================================================================
+         BACKGROUND AUDIO
+         Replace "song.mp3" with your own MP3 file in the same folder!
+         ===================================================================== -->
+    <audio id="bg-music" loop autoplay playsinline preload="auto" src="song.mp3"></audio>
+
+    <!-- Fullscreen Canvas for Twinkling Stars & Sky Lanterns -->
+    <canvas id="sky-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Dedicated High Z-Index Canvas for Rocket Launch Trails & Vibrant Firework Bursts -->
+    <canvas id="fireworks-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+    <!-- Intro Overlay: First tap opens the card and triggers audio seamlessly -->
+    <div id="intro-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center text-center px-6 transition-opacity duration-700" style="background: radial-gradient(ellipse at bottom, #1b2755 0%, #0d1538 45%, #06091a 100%);">
+        <p class="text-xs uppercase tracking-[0.28em] text-amber-200/80 mb-2">A Special Gift for Mona</p>
+        <h1 class="font-script text-5xl sm:text-6xl text-amber-200 text-glow mb-6">Ready for 2027, Mona?</h1>
+        <button id="start-btn" class="glow-btn px-8 py-3.5 rounded-full text-sm sm:text-base tracking-wide cursor-pointer">
+            Open Your Surprise ✨
+        </button>
+    </div>
+
+    <!-- =====================================================================
+         SCREEN 1: WELCOME
+         ===================================================================== -->
+    <section id="screen-1" class="screen text-center">
+        <p class="text-xs uppercase tracking-[0.3em] text-amber-200/80 mb-3 fade-in-up">From your person</p>
+        <h1 class="font-serif-poetic text-4xl sm:text-5xl text-white text-glow mb-1 fade-in-up delay-1">
+            Happy New Year,
+        </h1>
+        <div class="font-script text-6xl sm:text-7xl md:text-8xl text-amber-200 text-glow mb-5 fade-in-up delay-1">
+            Mona ✨
+        </div>
+        <p class="font-serif-poetic italic max-w-md text-lg sm:text-xl text-blue-100/90 mb-9 fade-in-up delay-2">
+            I wanted to be the first to wish you this year, because my 2027 begins with you.
+        </p>
+        <button onclick="goToScreen(2)" class="glow-btn px-8 py-3 rounded-full text-sm sm:text-base cursor-pointer fade-in-up delay-3">
+            See what I made for you →
+        </button>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 2: INTERACTIVE SKY LANTERN
+         ===================================================================== -->
+    <section id="screen-2" class="screen text-center">
+        <p class="font-serif-poetic italic text-2xl sm:text-3xl text-amber-100/95 text-glow-soft mb-8">
+            I wrote you something...
+        </p>
+
+        <!-- Glowing Floating Lantern Button -->
+        <button onclick="goToScreen(3)" class="animate-float lantern-glow cursor-pointer focus:outline-none mb-8 transition-transform hover:scale-105">
+            <svg width="110" height="145" viewBox="0 0 110 145" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M25 25 C25 10, 85 10, 85 25 L95 95 C95 112, 15 112, 15 95 Z" fill="url(#lanternGrad)" />
+                <ellipse cx="55" cy="103" rx="34" ry="8" fill="#ffb703" opacity="0.9" />
+                <circle cx="55" cy="96" r="10" fill="#fff3b0" />
+                <!-- Heart on Lantern -->
+                <path d="M55 68 C55 68, 42 58, 42 49 C42 44, 46 41, 50 41 C53 41, 55 44, 55 44 C55 44, 57 41, 60 41 C64 41, 68 44, 68 49 C68 58, 55 68, 55 68 Z" fill="#ff5f7e" opacity="0.9" />
+                <defs>
+                    <linearGradient id="lanternGrad" x1="55" y1="10" x2="55" y2="115" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#fff3b0" />
+                        <stop offset="0.5" stop-color="#f9c74f" />
+                        <stop offset="1" stop-color="#f3722c" />
+                    </linearGradient>
+                </defs>
+            </svg>
+        </button>
+
+        <p class="text-xs uppercase tracking-[0.25em] text-amber-200/80 mb-5">Tap the lantern to read my letter</p>
+        <button onclick="goToScreen(3)" class="glass-card hover:bg-white/10 text-amber-200 px-6 py-2 rounded-full text-sm transition-all cursor-pointer border border-amber-300/30">
+            Open Letter 💌
+        </button>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 3: EMOTIONAL NOTE FOR MONA
+         ===================================================================== -->
+    <section id="screen-3" class="screen text-center">
+        <div class="glass-card rounded-3xl px-7 py-8 sm:px-9 sm:py-10 max-w-lg w-full text-left relative">
+            <h2 class="font-script text-4xl sm:text-5xl text-amber-200 text-glow-soft mb-4">
+                My dearest Mona,
+            </h2>
+            <p class="font-serif-poetic italic text-lg sm:text-xl text-blue-50/95 leading-relaxed mb-4">
+                Thank you for being the calm in my chaos and the warmest part of my every day in 2026. You have no idea how much your smile heals me, even when I don't say it out loud.
+            </p>
+            <p class="font-serif-poetic italic text-lg sm:text-xl text-blue-50/95 leading-relaxed mb-6">
+                As we step into 2027, I don't ask for anything extraordinary—just your hand in mine, your laughter beside me, and the promise that no matter how hard the world gets, I'm always going to be right here for you.
+            </p>
+            <p class="font-script text-3xl text-amber-200 text-right mb-6">
+                — Forever yours, Anubhab
+            </p>
+            <div class="text-center">
+                <button onclick="goToScreen(4)" class="glow-btn px-7 py-2.5 rounded-full text-sm sm:text-base cursor-pointer">
+                    Read my promises 🎆
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 4: INTERACTIVE FIREWORK PROMISES (FIXED & ENHANCED)
+         ===================================================================== -->
+    <section id="screen-4" class="screen text-center">
+        <p id="promise-counter" class="text-xs uppercase tracking-[0.28em] text-amber-200/90 mb-2">
+            Promise 0 of 4 • Tap a rocket, Mona
+        </p>
+        <h2 class="font-script text-4xl sm:text-5xl text-white text-glow mb-5">
+            What I promise you in 2027
+        </h2>
+
+        <!-- Stylish Glassmorphic Promise Display Box -->
+        <div id="promise-card" class="glass-card rounded-3xl px-6 py-6 max-w-md w-full min-h-[120px] flex flex-col items-center justify-center mb-7 transition-all duration-500">
+            <span id="promise-badge" class="font-script text-2xl text-amber-300 text-glow-soft mb-1 hidden"></span>
+            <p id="promise-text" class="font-serif-poetic italic text-lg sm:text-xl text-amber-100/95 transition-opacity duration-300 leading-relaxed">
+                Tap a glowing rocket below to launch your first promise... 🎆
+            </p>
+        </div>
+
+        <!-- 4 Interactive Rockets -->
+        <div class="flex items-end justify-center gap-4 sm:gap-8 mb-7">
+            <!-- Rocket 1 -->
+            <button id="rocket-0" onclick="launchPromise(0)" class="flex flex-col items-center cursor-pointer group focus:outline-none">
+                <svg width="42" height="76" viewBox="0 0 50 90" class="transition-transform duration-200 group-hover:scale-110 group-hover:-translate-y-1 drop-shadow-[0_0_10px_rgba(255,95,126,0.65)]">
+                    <polygon points="25,4 42,28 8,28" fill="#ff5f7e" />
+                    <rect x="13" y="28" width="24" height="38" rx="3" fill="#ffe169" />
+                    <rect x="13" y="38" width="24" height="6" fill="#ff5f7e" />
+                    <rect x="13" y="52" width="24" height="6" fill="#ff5f7e" />
+                    <rect x="23" y="66" width="4" height="22" fill="#d4a373" />
+                </svg>
+                <span class="text-[11px] sm:text-xs text-amber-200/80 mt-1.5">Promise 1</span>
+            </button>
+
+            <!-- Rocket 2 -->
+            <button id="rocket-1" onclick="launchPromise(1)" class="flex flex-col items-center cursor-pointer group focus:outline-none">
+                <svg width="42" height="76" viewBox="0 0 50 90" class="transition-transform duration-200 group-hover:scale-110 group-hover:-translate-y-1 drop-shadow-[0_0_10px_rgba(92,225,230,0.65)]">
+                    <polygon points="25,4 42,28 8,28" fill="#5ce1e6" />
+                    <rect x="13" y="28" width="24" height="38" rx="3" fill="#a29bfe" />
+                    <circle cx="25" cy="40" r="3" fill="#ffffff" />
+                    <circle cx="25" cy="54" r="3" fill="#ffe169" />
+                    <rect x="23" y="66" width="4" height="22" fill="#d4a373" />
+                </svg>
+                <span class="text-[11px] sm:text-xs text-amber-200/80 mt-1.5">Promise 2</span>
+            </button>
+
+            <!-- Rocket 3 -->
+            <button id="rocket-2" onclick="launchPromise(2)" class="flex flex-col items-center cursor-pointer group focus:outline-none">
+                <svg width="42" height="76" viewBox="0 0 50 90" class="transition-transform duration-200 group-hover:scale-110 group-hover:-translate-y-1 drop-shadow-[0_0_10px_rgba(255,159,67,0.65)]">
+                    <polygon points="25,4 42,28 8,28" fill="#ff9f43" />
+                    <rect x="13" y="28" width="24" height="38" rx="3" fill="#ff6b6b" />
+                    <line x1="13" y1="36" x2="37" y2="52" stroke="#ffe169" stroke-width="4" />
+                    <line x1="13" y1="50" x2="37" y2="66" stroke="#ffe169" stroke-width="4" />
+                    <rect x="23" y="66" width="4" height="22" fill="#d4a373" />
+                </svg>
+                <span class="text-[11px] sm:text-xs text-amber-200/80 mt-1.5">Promise 3</span>
+            </button>
+
+            <!-- Rocket 4 -->
+            <button id="rocket-3" onclick="launchPromise(3)" class="flex flex-col items-center cursor-pointer group focus:outline-none">
+                <svg width="42" height="76" viewBox="0 0 50 90" class="transition-transform duration-200 group-hover:scale-110 group-hover:-translate-y-1 drop-shadow-[0_0_10px_rgba(252,211,77,0.65)]">
+                    <polygon points="25,4 42,28 8,28" fill="#fcd34d" />
+                    <rect x="13" y="28" width="24" height="38" rx="3" fill="#f472b6" />
+                    <circle cx="25" cy="47" r="5" fill="#fef08a" />
+                    <rect x="23" y="66" width="4" height="22" fill="#d4a373" />
+                </svg>
+                <span class="text-[11px] sm:text-xs text-amber-200/80 mt-1.5">Promise 4</span>
+            </button>
+        </div>
+
+        <!-- Launch & Continue Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+            <button id="launch-next-btn" onclick="launchNextPromise()" class="glow-btn px-6 py-2.5 rounded-full text-sm sm:text-base cursor-pointer">
+                Launch Rocket 🚀
+            </button>
+            <button onclick="goToScreen(5)" class="glass-card hover:bg-white/10 text-amber-200 px-6 py-2.5 rounded-full text-sm sm:text-base transition-all duration-300 cursor-pointer border border-amber-300/30">
+                Continue: A Toast 🥂
+            </button>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 5: CHAMPAGNE TOAST
+         ===================================================================== -->
+    <section id="screen-5" class="screen text-center">
+        <!-- Animated Clinking Glasses SVG -->
+        <div class="relative flex items-center justify-center h-44 mb-6">
+            <!-- Center Clink Sparkle -->
+            <div class="absolute top-6 z-20 animate-sparkle-pop text-amber-200 text-3xl">✨</div>
+
+            <!-- Left Glass -->
+            <svg width="86" height="145" viewBox="0 0 70 120" class="animate-clink-left -mr-3">
+                <path d="M18,14 L52,14 L48,58 Q35,70 22,58 Z" fill="rgba(255,255,255,0.12)" stroke="rgba(255,230,170,0.75)" stroke-width="2" />
+                <path d="M21,30 L49,30 L47,57 Q35,67 23,57 Z" fill="#f7d560" opacity="0.88" />
+                <!-- Rising Bubbles -->
+                <circle cx="30" cy="52" r="2" fill="#fff" class="bubble-1" />
+                <circle cx="40" cy="48" r="1.5" fill="#fff" class="bubble-2" />
+                <circle cx="35" cy="55" r="1.8" fill="#fff" class="bubble-3" />
+                <!-- Stem & Base -->
+                <line x1="35" y1="68" x2="35" y2="108" stroke="rgba(255,230,170,0.75)" stroke-width="3" />
+                <ellipse cx="35" cy="110" rx="18" ry="4" fill="rgba(255,230,170,0.65)" />
+            </svg>
+
+            <!-- Right Glass -->
+            <svg width="86" height="145" viewBox="0 0 70 120" class="animate-clink-right -ml-3">
+                <path d="M18,14 L52,14 L48,58 Q35,70 22,58 Z" fill="rgba(255,255,255,0.12)" stroke="rgba(255,230,170,0.75)" stroke-width="2" />
+                <path d="M21,30 L49,30 L47,57 Q35,67 23,57 Z" fill="#f7d560" opacity="0.88" />
+                <circle cx="32" cy="50" r="1.8" fill="#fff" class="bubble-2" />
+                <circle cx="38" cy="54" r="2" fill="#fff" class="bubble-3" />
+                <circle cx="42" cy="46" r="1.4" fill="#fff" class="bubble-1" />
+                <line x1="35" y1="68" x2="35" y2="108" stroke="rgba(255,230,170,0.75)" stroke-width="3" />
+                <ellipse cx="35" cy="110" rx="18" ry="4" fill="rgba(255,230,170,0.65)" />
+            </svg>
+        </div>
+
+        <h2 class="font-script text-4xl sm:text-5xl text-amber-200 text-glow mb-3">
+            My first toast of 2027 is to you, Mona.
+        </h2>
+        <p class="font-serif-poetic italic max-w-md text-lg sm:text-xl text-blue-100/90 mb-9">
+            To your smile, your dreams, and every beautiful chapter waiting for us.
+        </p>
+
+        <button onclick="goToScreen(6)" class="glow-btn px-7 py-3 rounded-full text-sm sm:text-base">
+            What I'm manifesting ✨
+        </button>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 6: POLAROID MEMORIES
+         Swap the placeholder image URLs inside the JS `memories` array below!
+         ===================================================================== -->
+    <section id="screen-6" class="screen text-center">
+        <p class="text-xs uppercase tracking-[0.28em] text-amber-200/80 mb-1">What I'm manifesting</p>
+        <h2 class="font-script text-4xl sm:text-5xl text-white text-glow mb-7">
+            More of these with you, Mona
+        </h2>
+
+        <!-- Polaroid Card Container -->
+        <div class="relative w-64 sm:w-72 h-80 sm:h-88 flex items-center justify-center mb-6">
+            <div id="polaroid-card" class="polaroid w-full cursor-pointer" onclick="nextPolaroid()">
+                <div class="w-full h-56 sm:h-60 overflow-hidden rounded-sm bg-slate-200">
+                    <img id="polaroid-img" src="https://placehold.co/400x450/1e293b/fcd34d?text=Mona+%E2%9C%A8"
+                         onerror="this.src='https://placehold.co/400x450/1e293b/fcd34d?text=Sweet+Memory'"
+                         alt="Memory" class="w-full h-full object-cover" />
+                </div>
+                <p id="polaroid-caption" class="font-serif-poetic italic font-medium text-base sm:text-lg text-slate-700 mt-4 text-center">
+                    My favourite smile in the whole world
+                </p>
+            </div>
+        </div>
+
+        <p class="text-xs text-amber-200/75 mb-6">Tap the photo to see the next memory (<span id="polaroid-counter">1/3</span>)</p>
+
+        <button onclick="goToScreen(7)" class="glow-btn px-7 py-3 rounded-full text-sm sm:text-base">
+            One last thing... →
+        </button>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 7: FINAL ROMANTIC MESSAGE
+         ===================================================================== -->
+    <section id="screen-7" class="screen text-center">
+        <div class="max-w-lg">
+            <p class="font-serif-poetic italic text-lg sm:text-xl text-blue-100/90 leading-relaxed mb-5">
+                Every wish,<br>
+                every promise,<br>
+                every dream,<br>
+                every quiet moment...
+            </p>
+            <p class="font-serif-poetic italic text-xl sm:text-2xl text-amber-200/95 mb-5">
+                ...and they all lead right back to you.
+            </p>
+            <h2 class="font-serif-poetic text-3xl sm:text-4xl font-medium text-white text-glow leading-tight mb-1">
+                You are my 2027,
+            </h2>
+            <div class="font-script text-6xl sm:text-7xl md:text-8xl text-amber-200 text-glow leading-tight mb-4">
+                my love, Mona.
+            </div>
+            <p class="font-script text-2xl sm:text-3xl text-amber-200/90 mb-10">
+                Forever yours, Anubhab
+            </p>
+
+            <button onclick="replayCard()" class="glass-card hover:bg-white/10 text-amber-200 px-7 py-3 rounded-full text-sm sm:text-base transition-all duration-300 cursor-pointer border border-amber-300/30">
+                ↺ Replay Our Card
+            </button>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         JAVASCRIPT: ANIMATIONS, AUDIO, INTERACTIONS & EASY CUSTOMIZATION
+         ===================================================================== -->
+    <script>
+        /* -------------------------------------------------------------------
+           1. PERSONALIZED CONTENT (Edit your promises & photo URLs here!)
+           ------------------------------------------------------------------- */
+        const promises = [
+            "I promise to always be your safe place, Mona — to listen deeply, hold you gently, and never let you feel alone.",
+            "I promise to keep choosing you every single day, through the easy mornings and the hardest nights alike.",
+            "I promise to celebrate every little win with you and turn ordinary evenings into memories we'll cherish forever.",
+            "I promise to love you with more patience, warmth, and honesty in 2027 than I ever have before."
+        ];
+
+        const memories = [
+    {
+        img: "photo1.jpg",
+        caption: "My favourite smile in the whole world"
+    },
+    {
+        img: "photo2.jpg",
+        caption: "Every moment with you feels like home"
+    },
+    {
+        img: "photo3.jpg",
+        caption: "Counting down to every adventure ahead"
+    }
+];
+
+        /* -------------------------------------------------------------------
+           2. AUTOMATIC CONTINUOUS BACKGROUND MUSIC (NO TOGGLE BUTTON)
+           ------------------------------------------------------------------- */
+        const bgMusic = document.getElementById('bg-music');
+        let musicStarted = false;
+
+        function attemptAutoPlay() {
+            if (!bgMusic || musicStarted) return;
+            bgMusic.volume = 0.85;
+            const playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+                playPromise
+                    .then(() => {
+                        musicStarted = true;
+                        removeUnlockListeners();
+                    })
+                    .catch(() => {
+                        // Browser blocked autoplay; will unlock on first user interaction
+                    });
+            }
+        }
+
+        function unlockAudioOnInteraction() {
+            attemptAutoPlay();
+        }
+
+        function removeUnlockListeners() {
+            document.removeEventListener('click', unlockAudioOnInteraction);
+            document.removeEventListener('touchstart', unlockAudioOnInteraction);
+            document.removeEventListener('pointerdown', unlockAudioOnInteraction);
+            document.removeEventListener('keydown', unlockAudioOnInteraction);
+        }
+
+        // Attach one-time global interaction listeners as fallback
+        document.addEventListener('click', unlockAudioOnInteraction, { passive: true });
+        document.addEventListener('touchstart', unlockAudioOnInteraction, { passive: true });
+        document.addEventListener('pointerdown', unlockAudioOnInteraction, { passive: true });
+        document.addEventListener('keydown', unlockAudioOnInteraction, { passive: true });
+
+        // Try immediately on DOMContentLoaded
+        document.addEventListener('DOMContentLoaded', attemptAutoPlay);
+
+        /* -------------------------------------------------------------------
+           3. SCREEN NAVIGATION
+           ------------------------------------------------------------------- */
+        const introOverlay = document.getElementById('intro-overlay');
+        const startBtn = document.getElementById('start-btn');
+
+        startBtn.addEventListener('click', () => {
+            attemptAutoPlay();
+            introOverlay.style.opacity = '0';
+            setTimeout(() => {
+                introOverlay.style.display = 'none';
+                goToScreen(1);
+            }, 650);
+        });
+
+        function goToScreen(num) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(`screen-${num}`);
+            if (target) target.classList.add('active');
+            // Burst a few celebratory sparks on transition
+            spawnBurst(window.innerWidth / 2, window.innerHeight * 0.28, 22);
+        }
+
+        function replayCard() {
+            launchedSet.clear();
+            for (let i = 0; i < promises.length; i++) {
+                const r = document.getElementById(`rocket-${i}`);
+                if (r) r.classList.remove('rocket-launched');
+            }
+            document.getElementById('promise-counter').textContent = `Promise 0 of ${promises.length} • Tap a rocket, Mona`;
+            document.getElementById('promise-badge').classList.add('hidden');
+            document.getElementById('promise-text').textContent =
+                "Tap a glowing rocket below to launch your first promise... 🎆";
+            document.getElementById('launch-next-btn').textContent = "Launch Rocket 🚀";
+            goToScreen(1);
+        }
+
+        /* -------------------------------------------------------------------
+           4. PROMISE ROCKETS & HIGH Z-INDEX FIREWORKS ENGINE (Screen 4)
+           ------------------------------------------------------------------- */
+        const launchedSet = new Set();
+        let activeRockets = [];
+        let sparks = [];
+
+        function launchNextPromise() {
+            for (let i = 0; i < promises.length; i++) {
+                if (!launchedSet.has(i)) {
+                    launchPromise(i);
+                    return;
+                }
+            }
+            // If all are already launched, re-celebrate with a grand firework burst!
+            spawnBurst(window.innerWidth * 0.3, window.innerHeight * 0.26, 45);
+            spawnBurst(window.innerWidth * 0.7, window.innerHeight * 0.26, 45);
+            setTimeout(() => spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.2, 65), 180);
+        }
+
+        function launchPromise(index) {
+            const rocketEl = document.getElementById(`rocket-${index}`);
+            const promiseText = document.getElementById('promise-text');
+            const promiseBadge = document.getElementById('promise-badge');
+            const counterEl = document.getElementById('promise-counter');
+            const nextBtn = document.getElementById('launch-next-btn');
+
+            if (!rocketEl || !promises[index]) return;
+
+            const rect = rocketEl.getBoundingClientRect();
+            const startX = rect.left + rect.width / 2;
+            const startY = rect.top + 10;
+            const targetX = window.innerWidth * (0.28 + (index * 0.145) + (Math.random() * 0.04 - 0.02));
+            const targetY = Math.max(95, window.innerHeight * 0.24);
+
+            rocketEl.classList.add('rocket-launched');
+            launchedSet.add(index);
+
+            // Launch animated glowing rocket on the high z-index fireworks canvas
+            activeRockets.push({
+                x: startX,
+                y: startY,
+                targetX,
+                targetY,
+                speed: 14,
+                onBurst: () => {
+                    // Big vibrant multi-color firework burst
+                    spawnBurst(targetX, targetY, 65);
+                    spawnBurst(targetX + (Math.random() * 60 - 30), targetY - 25, 35);
+
+                    // Reveal the corresponding promise card
+                    counterEl.textContent = `Promise ${launchedSet.size} of ${promises.length}`;
+                    promiseBadge.textContent = `Promise #${index + 1}`;
+                    promiseBadge.classList.remove('hidden');
+
+                    promiseText.style.opacity = 0;
+                    setTimeout(() => {
+                        promiseText.textContent = promises[index];
+                        promiseText.style.opacity = 1;
+                    }, 160);
+
+                    if (launchedSet.size < promises.length) {
+                        nextBtn.textContent = "Launch Next Rocket 🚀";
+                    } else {
+                        nextBtn.textContent = "Celebrate Again 🎆";
+                    }
+                }
+            });
+        }
+
+        /* -------------------------------------------------------------------
+           5. POLAROID MEMORY CYCLER (Screen 6)
+           ------------------------------------------------------------------- */
+        let currentMemory = 0;
+        const polaroidCard = document.getElementById('polaroid-card');
+        const polaroidImg = document.getElementById('polaroid-img');
+        const polaroidCaption = document.getElementById('polaroid-caption');
+        const polaroidCounter = document.getElementById('polaroid-counter');
+
+        function renderPolaroid() {
+            const mem = memories[currentMemory];
+            polaroidImg.src = mem.img;
+            polaroidCaption.textContent = mem.caption;
+            polaroidCounter.textContent = `${currentMemory + 1}/${memories.length}`;
+            const tilt = (currentMemory % 2 === 0) ? -3 : 3;
+            polaroidCard.style.transform = `rotate(${tilt}deg) scale(1)`;
+            polaroidCard.style.opacity = '1';
+        }
+
+        function nextPolaroid() {
+            polaroidCard.style.opacity = '0';
+            polaroidCard.style.transform = 'translateY(18px) rotate(0deg) scale(0.95)';
+            setTimeout(() => {
+                currentMemory = (currentMemory + 1) % memories.length;
+                renderPolaroid();
+            }, 320);
+        }
+
+        /* -------------------------------------------------------------------
+           6. CANVAS: TWINKLING STARS, RISING SKY LANTERNS & FIREWORKS LAYER
+           ------------------------------------------------------------------- */
+        const canvas = document.getElementById('sky-canvas');
+        const ctx = canvas.getContext('2d');
+        const fwCanvas = document.getElementById('fireworks-canvas');
+        const fwCtx = fwCanvas.getContext('2d');
+        let stars = [];
+        let lanterns = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            fwCanvas.width = window.innerWidth;
+            fwCanvas.height = window.innerHeight;
+            initStars();
+        }
+
+        function initStars() {
+            stars = [];
+            const count = Math.floor((canvas.width * canvas.height) / 9000);
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 1.6 + 0.3,
+                    alpha: Math.random(),
+                    speed: (Math.random() * 0.015 + 0.005) * (Math.random() > 0.5 ? 1 : -1)
+                });
+            }
+        }
+
+        function createLantern(randomY = true) {
+            return {
+                x: Math.random() * canvas.width,
+                y: randomY ? Math.random() * canvas.height : canvas.height + 40,
+                size: Math.random() * 10 + 10,
+                speedY: Math.random() * 0.45 + 0.25,
+                swayPhase: Math.random() * Math.PI * 2,
+                swayAmp: Math.random() * 0.4 + 0.2,
+                alpha: Math.random() * 0.45 + 0.25
+            };
+        }
+
+        function initLanterns() {
+            lanterns = [];
+            for (let i = 0; i < 16; i++) {
+                lanterns.push(createLantern(true));
+            }
+        }
+
+        function spawnBurst(x, y, count = 40) {
+            const colors = ['#ffe169', '#ff9f43', '#ff5f7e', '#5ce1e6', '#a29bfe', '#f472b6', '#ffffff'];
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 5.8 + 1.5;
+                sparks.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 1,
+                    decay: Math.random() * 0.018 + 0.01,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: Math.random() * 3 + 1.4
+                });
+            }
+        }
+
+        function animateSky() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw twinkling stars
+            for (let s of stars) {
+                s.alpha += s.speed;
+                if (s.alpha >= 1 || s.alpha <= 0.15) s.speed = -s.speed;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 250, 230, ${s.alpha})`;
+                ctx.fill();
+            }
+
+            // Draw slowly rising glowing sky lanterns
+            for (let i = 0; i < lanterns.length; i++) {
+                const l = lanterns[i];
+                l.y -= l.speedY;
+                l.swayPhase += 0.015;
+                l.x += Math.sin(l.swayPhase) * l.swayAmp;
+
+                if (l.y < -50) {
+                    lanterns[i] = createLantern(false);
+                }
+
+                // Soft outer glow
+                const grad = ctx.createRadialGradient(l.x, l.y, 1, l.x, l.y, l.size * 2.2);
+                grad.addColorStop(0, `rgba(255, 195, 85, ${l.alpha})`);
+                grad.addColorStop(1, 'rgba(255, 140, 40, 0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(l.x, l.y, l.size * 2.2, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Lantern body rectangle
+                ctx.fillStyle = `rgba(255, 210, 110, ${l.alpha + 0.25})`;
+                ctx.fillRect(l.x - l.size * 0.45, l.y - l.size * 0.6, l.size * 0.9, l.size * 1.15);
+            }
+
+            // Render high z-index fireworks canvas (Rockets + Sparks)
+            fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+            // Update & draw flying rockets with golden spark trails
+            for (let i = activeRockets.length - 1; i >= 0; i--) {
+                const r = activeRockets[i];
+                const dx = r.targetX - r.x;
+                const dy = r.targetY - r.y;
+                const dist = Math.hypot(dx, dy);
+
+                if (dist <= r.speed) {
+                    r.onBurst();
+                    activeRockets.splice(i, 1);
+                    continue;
+                }
+
+                r.x += (dx / dist) * r.speed;
+                r.y += (dy / dist) * r.speed;
+
+                // Golden trail sparks
+                for (let t = 0; t < 3; t++) {
+                    sparks.push({
+                        x: r.x + (Math.random() * 6 - 3),
+                        y: r.y + (Math.random() * 6 - 3),
+                        vx: Math.random() * 1.2 - 0.6,
+                        vy: Math.random() * 1.8 + 0.6,
+                        life: 0.75,
+                        decay: 0.04,
+                        color: t === 0 ? '#ffffff' : '#fcd34d',
+                        size: Math.random() * 2 + 1
+                    });
+                }
+
+                // Bright rocket head glow
+                fwCtx.beginPath();
+                fwCtx.arc(r.x, r.y, 4.5, 0, Math.PI * 2);
+                fwCtx.fillStyle = '#fff9d6';
+                fwCtx.shadowBlur = 16;
+                fwCtx.shadowColor = '#fbbf24';
+                fwCtx.fill();
+                fwCtx.shadowBlur = 0;
+            }
+
+            // Draw firework burst sparks
+            for (let i = sparks.length - 1; i >= 0; i--) {
+                const p = sparks[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.065; // smooth gravity
+                p.life -= p.decay;
+                if (p.life <= 0) {
+                    sparks.splice(i, 1);
+                    continue;
+                }
+                fwCtx.globalAlpha = p.life;
+                fwCtx.fillStyle = p.color;
+                fwCtx.beginPath();
+                fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                fwCtx.fill();
+                fwCtx.globalAlpha = 1;
+            }
+
+            requestAnimationFrame(animateSky);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            resizeCanvas();
+            initLanterns();
+            renderPolaroid();
+            animateSky();
+            attemptAutoPlay();
+        };
+    </script>
+</body>
+</html>
